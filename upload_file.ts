@@ -17,8 +17,8 @@ import { Input, Output } from "@/typings/upload_file/upload_file";
  * 注意:
  * - 文件完整路径将自动组合为: filePath + fileName
  * - filePath 可以是目录路径,系统会自动拼接文件名
- * - 使用 POST 方法创建新文件，PUT 方法覆盖已存在的文件
- * - override=true 时会先删除已存在的同名文件
+ * - 使用 POST 方法上传文件
+ * - override=true 时会先删除已存在的同名文件，再重新上传
  * - returnDownloadUrl=true 时会创建分享链接并返回公开下载直链(无需登录)
  *
  * 输出参数:
@@ -205,9 +205,9 @@ export async function handler({ input, logger }: Args<UploadFileInput>): Promise
 
           logger.info('文件已删除,重新上传...');
 
-          // 使用 PUT 方法重新上传
+          // 使用 POST 方法重新上传
           const retryResponse = await fetch(uploadUrl, {
-            method: 'PUT',
+            method: 'POST',
             headers: {
               'X-Auth': token,
             },
